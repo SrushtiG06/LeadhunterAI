@@ -3,6 +3,7 @@
   "services": {
     "frontend": {
       "root": "frontend/",
+      "framework": "vite",
       "rewrites": [
         {
           "source": "/(.*)",
@@ -12,6 +13,7 @@
     },
     "backend": {
       "root": "backend/",
+      "framework": "fastapi",
       "entrypoint": "app.main:app",
       "functions": {
         "app/main.py": {
