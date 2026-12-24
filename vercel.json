@@ -15,18 +15,6 @@
       "root": "backend/",
       "framework": "fastapi",
       "entrypoint": "app.main:app",
-      "routes": [
-        {
-          "src": "/api/(?<path>.*)",
-          "transforms": [
-            {
-              "type": "request.path",
-              "op": "set",
-              "args": "/$path"
-            }
-          ]
-        }
-      ],
       "functions": {
         "app/main.py": {
           "includeFiles": "alembic/**"

@@ -49,9 +49,11 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], a
 
 for module in (leads, ai, emails, discover, settings):
     app.include_router(module.router)
+    app.include_router(module.router, prefix="/api", include_in_schema=False)
 
 
 @app.get("/health", tags=["meta"])
+@app.get("/api/health", tags=["meta"], include_in_schema=False)
 def health() -> dict[str, str]:
     try:
         with engine.connect() as connection:

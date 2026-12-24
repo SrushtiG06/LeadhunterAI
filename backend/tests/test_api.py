@@ -13,6 +13,14 @@ NEW = {"companyName": "Acme Dental", "website": "acme-dental.example", "industry
 
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/api/health").json() == {"status": "ok"}
+
+
+def test_api_prefixed_routes(client):
+    response = client.get("/api/leads?limit=2")
+
+    assert response.status_code == 200
+    assert len(response.json()) <= 2
 
 
 def test_list_has_test_fixtures_and_total_header(client):
